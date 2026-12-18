@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>geocaching.hu megújítása – javaslat</title>
+<style>
+  :root { --bg: #f7f6f2; --text: #1c231e; --muted: #62675f; --line: #e6e5de; --brand: #213a2e; --soft: #ecebe3; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  section { max-width: 1240px; margin: 0 auto; padding: 64px 20px 0; }
+  .intro { padding-top: 90px; }
+  .kicker { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); font-weight: 600; }
+  h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.1; margin: 12px 0 20px; max-width: 20ch; }
+  h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; margin-bottom: 18px; }
+  h3 { font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 62ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card p { color: var(--muted); font-size: 15.5px; }
+  .card b.big { display: block; font-size: 32px; color: var(--brand); line-height: 1.2; }
+  .viewer { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .tabs button { font: inherit; font-size: 14.5px; font-weight: 600; padding: 9px 15px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--text); cursor: pointer; }
+  .tabs button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .tabs .sep { flex: 1; }
+  .desc { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 6px 0 14px; font-size: 14.5px; }
+  .desc div { background: var(--soft); border-radius: 12px; padding: 10px 14px; }
+  .desc b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--brand); }
+  .stage { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); margin: 0 auto; background: var(--soft); }
+  .stage iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+  .open { display: inline-block; margin-top: 12px; font-size: 14.5px; color: var(--brand); font-weight: 600; }
+  ol.steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px 18px 74px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 20px; top: 18px; width: 38px; height: 38px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  ol.steps p { color: var(--muted); font-size: 15.5px; }
+  .ask { background: var(--brand); color: #fff; border-radius: 26px; padding: clamp(26px, 5vw, 52px); margin-bottom: 70px; }
+  .ask ul { margin: 14px 0 24px 20px; display: grid; gap: 8px; }
+  .ask p.end { font-size: 22px; font-weight: 600; max-width: 48ch; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .ask-wrap { padding-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<section id="iranyok">
+  <h2>Az „Ismerős” tizenegy változata</h2>
+  <div class="viewer">
+    <div class="tabs" id="dirs">
+      <button data-v="terv" class="on">0 · Alap</button>
+      <button data-v="v1">1 · Ösvény</button>
+      <button data-v="v3">3 · Magazin</button>
+      <button data-v="v10">10 · Kapus ösvény</button>
+      <button data-v="v11">11 · Csendes magazin</button>
+      <button data-v="v12">12 · Két arc</button>
+      <button data-v="v13">13 · Ösvénycsík</button>
+      <button data-v="v14">14 · Friss</button>
+      <button data-v="v15">15 · Naplemente</button>
+      <button data-v="v16">16 · Éjtúra</button>
+      <button data-v="v17">17 · Friss, természetes</button>
+    </div>
+    <div class="desc" id="desc"></div>
+    <div class="tabs">
+      <div class="tabs" id="pages" style="margin:0"></div>
+      <span class="sep"></span>
+      <div class="tabs" id="devs" style="margin:0">
+        <button data-v="desktop" class="on">Számítógép</button>
+        <button data-v="mobile">Telefon</button>
+      </div>
+    </div>
+    <div class="stage" id="stage"><iframe id="frame" title="Látványterv"></iframe></div>
+    <a class="open" id="open" target="_blank">Megnyitás teljes méretben ↗</a>
+    <p class="note">Látványtervek mintaadatokkal: a ládák, nevek, hírek és bannerek kitaláltak, a fotók szabad licencűek, a térképek vázlatok. Jobb alul váltható a vendég és a bejelentkezett nézet.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Hogyan indulnánk el</h2>
+  <ol class="steps">
+    <li><h3>Megismerem, ami van</h3><p>Kód, adatbázis, moderátori és ládagazdai folyamatok. Ebből írásos terv készül, amit jóváhagytok, mielőtt bármi épülne.</p></li>
+    <li><h3>Új API a régi mellett</h3><p>PHP és MySQL marad. Az új API párhuzamosan épül, a mostani oldal és az appok közben változatlanul mennek.</p></li>
+    <li><h3>Próbaoldal: böngészés</h3><p>Külön címen (pl. beta.geocaching.hu) elindul a főoldal, a kereső, a térkép és a ládaoldalak. Aki akarja, kipróbálja és véleményezi.</p></li>
+    <li><h3>Próbaoldal: játék</h3><p>Belépés, logolás, ládarejtés és -gondozás, moderáció, fórum. Tesztelők: ládagazdák, moderátorok, régi és új játékosok.</p></li>
+    <li><h3>Átállás, visszaúttal</h3><p>Csak akkor lesz ez a főoldal, ha azt mondjátok, kész. A régi egy ideig még elérhető marad.</p></li>
+  </ol>
+</section>
+
+<section class="ask-wrap">
+  <div class="ask">
+    <h2>Amit kérek az induláshoz</h2>
+    <ul>
+      <li>Betekintést a kódba és egy (akár anonimizált) adatbázis-másolatot.</li>
+      <li>Egy kapcsolattartót, akivel a kérdéseket gyorsan tisztázhatom.</li>
+      <li>Később egy aldomaint a próbaoldalnak.</li>
+      <li>Véleményt arról, hogy a tizenegy változat közül melyik áll hozzátok legközelebb. Keverni is lehet.</li>
+    </ul>
+    <p class="end">Az első lépés semmit nem változtat a mostani oldalon, és bármelyik lépés után megállhatunk. Elindulhatok vele?</p>
+  </div>
+</section>
+
+<section id="fotok" style="padding:0 20px 60px"><details open><summary class="note" style="cursor:pointer">A mintafotók forrása</summary><ul class="note" style="padding-left:20px"><li><a href="https://www.flickr.com/photos/43573497@N00/1242811240">Outlook from Dobogókő</a>, infraredhorsebite, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/21923568@N00/162366311">fortress , Hollókő</a>, g_kovacs, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/25217744@N06/2622852129">Lake Balaton Hungary</a>, glen edelson, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/32050584@N06/2999420592">Cathedral of Debrecen in winter</a>, Gyorgy Kovacs, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/91702123@N00/22125494014">Evening sun</a>, kismihok, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://www.flickr.com/photos/63463750@N02/18900984264">Balaton colours</a>, Noval Goya, <a href="https://creativecommons.org/publicdomain/mark/1.0/">közkincs</a></li><li><a href="https://www.flickr.com/photos/19243551@N00/2167993567">Sunset in the Mátra, Hungary</a>, Levente Bagi, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/95794505@N06/26545621444">Sunrise | Explored on 2016.05.22 | Thank you all!</a>, Pásztor András, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li></ul></details></section>
+
+<script>
+  const DESC = {
+    terv: ['Az alap: a mai szerkezet három hasábban, len és fenyőtinta színekkel, „Az első ládád négy lépésben” dobozzal.', 'Kezdő és régi játékosnak egyaránt, a legkisebb váltással.', 'A kezdőknek szóló rész egy doboz a sok közül.'],
+    v1: ['Sötét fenyő fejléc, okker jelzés. A főoldal tetején öt pipálható lépés haladásjelzővel.', 'Aki most kezdi, és lépésenként szeretne haladni.', 'A régi játékosnak a lépéssor felesleges hely; élesben bezárhatóvá kell tenni.'],
+    v3: ['Tégla és olíva, talpas címek, nagy fotó. Három „kapu”: először vagyok itt, ládát keresek, ládát rejtenék.', 'Kívülről érkezőknek, egyesületi bemutatkozásnak.', 'A hírek és a ládák lejjebb kerülnek, több a görgetés. Jó fotó kell a tetejére.'],
+    v10: ['Az Ösvény színei és pipálható lépéssora a Magazin fotójával és három kapujával. A lépések az „Először vagyok itt” kapu alatt vannak.', 'Ha a kezdőt és a kívülről érkezőt is egy oldallal fogadnátok.', 'Sok a görgetés a hírekig; a régi játékos is átlapozza a nyitót.'],
+    v11: ['Az alap színei a Magazin fejlécével és betűivel: alacsony fotósáv, öt számozott lépés, alatta az alap három hasábja.', 'Egyesületi bemutatkozásnak is jó, de a tartalom közel marad.', 'A lépéssor mindenkinek látszik, a régi játékosnak is.'],
+    v12: ['Vendégként a Magazin nyitója kapukkal; bejelentkezve (jobb alul váltható) köszöntés, gyors gombok, és rögtön a tartalom.', 'Ha a kezdőnek és a napi játékosnak mást akartok mutatni.', 'Két főoldalt kell karbantartani.'],
+    v13: ['Az alap, fölötte egysoros haladásjelző, ami lenyitva mutatja az öt lépést. Okker jelzőszín.', 'A legkisebb váltás a kezdősegítséggel együtt; a régi játékost nem zavarja.', 'A kezdő könnyen átsiklik a csík fölött.'],
+    v14: ['Fiatalos, világos: élénk zöld és narancs, nagy szlogen kereső mellett, fotós ládakártyák, színes számcsempék.', 'Fiatalabb és új játékosoknak; családoknak is barátságos.', 'A régi játékosnak szokatlan, több a görgetés és kevesebb az egy képernyőn látható hír.'],
+    v15: ['Lila–korall átmenet, középre zárt nyitó. Bejelentkezve (jobb alul váltható) saját köszöntés és gyors gombok.', 'Ha legyen feltűnően más, mint a mai oldal.', 'A legharsányabb; egyesületi arculatnak merész.'],
+    v16: ['Sötét „outdoor” hangulat: neon lime, keskeny nagybetűs címek, teljes szélességű fotó.', 'Túrázóknak, telefonról, sportappokhoz szokottaknak.', 'A sötét háttér ízlés dolga; élesben világos mód is kell mellé.'],
+    v17: ['A Friss irány visszafogottabban: levélzöld, vízkék és homok, egy nagy természetfotó, térképvázlat, fotó csak ott, ahol a ládához tartozik.', 'Fiatalos, de nem harsány; a természetjárás hangulata.', 'Kevesebb a látványos elem, mint a 14-esben.']
+  };
+  const PAGES = [['fooldal', 'Főoldal'], ['kezdoknek', 'Kezdőknek'], ['ladak', 'Geoládák'], ['lada', 'Láda adatlap'], ['megtalalasok', 'Megtalálások'], ['profil', 'Játékos profil'], ['forum', 'Fórum']];
+  const state = { dirs: 'terv', pages: 'fooldal', devs: 'desktop' };
+  const frame = document.getElementById('frame'), stage = document.getElementById('stage');
+  function fit() {
+    const avail = stage.parentElement.clientWidth - 34;
+    const [w, h] = state.devs === 'desktop' ? [1280, 860] : [390, 800];
+    const s = Math.min(1, avail / w);
+    Object.assign(frame.style, { width: w + 'px', height: h + 'px', transform: `scale(${s})` });
+    Object.assign(stage.style, { width: w * s + 2 + 'px', height: h * s + 2 + 'px' });
+  }
+  function render() {
+    document.getElementById('pages').replaceChildren(...PAGES.map(([k, label]) => {
+      const b = document.createElement('button');
+      b.dataset.v = k; b.textContent = label;
+      return b;
+    }));
+    const src = `${state.dirs}/${state.pages}.html`;
+    if (frame.getAttribute('src') !== src) frame.src = src;
+    document.getElementById('open').href = src;
+    document.getElementById('desc').innerHTML = ['Mi ez', 'Kinek jó', 'Az ára']
+      .map((t, i) => `<div><b>${t}</b>${DESC[state.dirs][i]}</div>`).join('');
+    for (const id in state)
+      document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === state[id]));
+    fit();
+  }
+  for (const id in state)
+    document.getElementById(id).addEventListener('click', e => {
+      if (e.target.dataset.v) { state[id] = e.target.dataset.v; render(); }
+    });
+  // A tervek belső linkjeire kattintva a fülek is kövessék az oldalt.
+  frame.addEventListener('load', () => {
+    try {
+      const m = frame.contentWindow.location.pathname.match(/\/(terv|elo|v\d+)\/([\w-]+)\.html$/);
+      if (m && (m[1] !== state.dirs || m[2] !== state.pages)) { state.dirs = m[1]; state.pages = m[2]; }
+    } catch (e) { /* file:// alatt nem mindig olvasható */ }
+  });
+  addEventListener('resize', fit);
+  render();
+</script>
+</body>
+</html>

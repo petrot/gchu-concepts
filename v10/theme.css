@@ -1,0 +1,24 @@
+/* V10 „Kapus ösvény”: az Ösvény színei és lépéssora, a Magazin fotója és három kapuja */
+@import url("../v1/theme.css");
+:root { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+.hero h1, .doors b { font-family: var(--serif); }
+.hero { position: relative; border-radius: var(--r); overflow: hidden; background: var(--brand); }
+.hero img { width: 100%; height: 320px; object-fit: cover; }
+.hero > div { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 30px 24px; color: #fff; background: linear-gradient(to top, #0d1a13e6, #0d1a1300); }
+.hero h1 { font-size: 32px; margin-bottom: 8px; max-width: 26ch; }
+.hero a { text-decoration: underline; }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.doors button { text-align: left; padding: 15px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); cursor: pointer; }
+.doors button b { display: block; font-size: 19px; }
+.doors button span { font-size: 13px; color: var(--muted); }
+.doors button[aria-selected="true"] { background: var(--brand); border-color: var(--brand); border-bottom: 3px solid var(--accent); color: #fff; }
+.doors button[aria-selected="true"] span { color: #c5d3c9; }
+.panel { margin: 10px 0 26px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.panel .guide-h h2 { margin: 0; }
+.two-in { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 860px) {
+  .doors, .two-in { grid-template-columns: minmax(0, 1fr); }
+  .hero img { height: 280px; }
+  .hero h1 { font-size: 23px; }
+  .hero > div { padding: 60px 18px 18px; }
+}

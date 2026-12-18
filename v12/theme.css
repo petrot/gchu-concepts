@@ -1,0 +1,13 @@
+/* V12 „Két arc”: vendégnek a Magazin nyitója, belépve gyors gombok és az alap tömör hasábjai */
+@import url("../v3/theme.css");
+.hero img { height: 340px; }
+.panel { margin-bottom: 26px; }
+.me { margin-bottom: 26px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: var(--r); }
+.me h1 { font-size: 26px; margin: 0; }
+@media (max-width: 860px) { .me .btn { flex: 1 1 140px; } }
+/* A Magazin rácsai a teljes szélességre készültek; a három hasábban az alap elrendezése kell. */
+.home .b-newest .newest, .home .b-news .news { grid-template-columns: minmax(0, 1fr); }
+.home .b-news .news a { grid-template-columns: 128px minmax(0, 1fr); align-content: center; align-items: center; gap: 14px; }
+.home .b-news .news img { width: 128px; height: 58px; }
+.home .slides a { aspect-ratio: 3.4; }
+@media (max-width: 860px) { .home .slides a { aspect-ratio: 2.2; } .home .b-news .news a { grid-template-columns: 96px minmax(0, 1fr); } .home .b-news .news img { width: 96px; } }

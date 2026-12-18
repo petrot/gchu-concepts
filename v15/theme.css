@@ -1,0 +1,12 @@
+/* V15 „Naplemente”: lila–korall átmenet, középre zárt nyitó, belépve saját köszöntés */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap");
+@import url("../fiatal.css");
+:root { --bg: #fbf9ff; --surface: #fff; --text: #1d1438; --muted: #6a6285; --line: #ebe6f7; --soft: #f1edfc; --brand: #5b36d6; --accent: #ff5d47; --hover: #7049ea; --field-line: #ded7f3; --ok-bg: #e9e2ff;
+  --tint1: #ece5ff; --tint2: #ffe5e0; --tint3: #fff0c7; --grad: linear-gradient(90deg, #5b36d6, #ff5d47); --font: Outfit, -apple-system, "Segoe UI", sans-serif; }
+.btn.primary { background: var(--grad); border-color: transparent; }
+.glow { padding: 62px 24px 56px; text-align: center; color: #fff; background: radial-gradient(circle at 85% 0%, #ffb648 0, transparent 45%), linear-gradient(135deg, #4a22c9, #9b36c8 48%, #ff5d47); }
+.glow h1, .glow p { margin-inline: auto; }
+.glow .y-find { margin-inline: auto; text-align: left; }
+.glow .y-chips { justify-content: center; }
+.glow .y-chips a { background: #ffffff2e; border-color: #ffffff55; color: #fff; backdrop-filter: blur(6px); }
+@media (max-width: 860px) { .glow { padding: 34px 16px; } }

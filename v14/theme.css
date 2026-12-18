@@ -1,0 +1,12 @@
+/* V14 „Friss”: világos, élénk zöld és narancs, fotók ferdén */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
+@import url("../fiatal.css");
+:root { --bg: #fbfdf7; --surface: #fff; --text: #0d1f16; --muted: #506156; --line: #e3ecdd; --soft: #ecf5e4; --brand: #0a7a4b; --accent: #ff7a1a; --hover: #0c9159; --field-line: #d6e4ce; --ok-bg: #e4f8c4;
+  --tint1: #d9fb8f; --tint2: #cdf3e0; --tint3: #ffe4cc; --font: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif; }
+.split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: center; padding: 46px 42px; background: linear-gradient(135deg, #e6fbb5, #d4f6e6); }
+.split h1 { color: #08331f; }
+.y-shots { position: relative; height: 380px; }
+.y-shots img { position: absolute; width: 74%; height: 74%; object-fit: cover; border-radius: 26px; border: 7px solid #fff; box-shadow: 0 20px 44px #0a3a2233; }
+.y-shots img:first-child { top: 0; right: 0; transform: rotate(3deg); }
+.y-shots img:last-child { bottom: 0; left: 0; transform: rotate(-5deg); }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); padding: 26px 20px; } .y-shots { height: 250px; } }

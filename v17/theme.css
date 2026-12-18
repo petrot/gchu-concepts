@@ -1,0 +1,53 @@
+/* V17 „Friss, természetes”: levélzöld, vízkék, homok; kevés díszítés, valódi fotó és térkép */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
+@import url("../fiatal.css");
+:root { --bg: #fafbf6; --surface: #fff; --text: #1f2b1f; --muted: #5c6a58; --line: #e4e9dc; --soft: #eef3e6; --brand: #2f7a4b; --accent: #d98a2b; --hover: #3a8f5a; --field-line: #d6decb; --ok-bg: #e3f0d9; --r: 18px;
+  --water: #2f7f9e; --grad: linear-gradient(90deg, #2f7a4b, #8ab446); --font: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif; }
+.link { color: var(--water); }
+
+.t-hero { position: relative; overflow: hidden; border-radius: 28px; min-height: 470px; display: flex; align-items: flex-end; }
+.t-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-hero > div { position: relative; width: 100%; padding: 90px 40px 36px; color: #fff; background: linear-gradient(to top, #14251bd9 20%, #14251b80 65%, #14251b00); }
+.t-hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 10px; }
+.t-hero p { max-width: 62ch; }
+.t-hero p a { text-decoration: underline; }
+.t-hero .y-find { margin-top: 18px; }
+.t-hero .y-chips a { background: #ffffffe6; border: 0; color: #1f2b1f; }
+
+.checklist li { border-width: 1px; }
+.checklist li::before { font-size: 28px; color: var(--brand); }
+
+.t-newgrid { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; gap: 16px; }
+.t-first, .t-rows, .t-map { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--surface); }
+.t-first { display: flex; flex-direction: column; }
+.t-first img { width: 100%; flex: 1; min-height: 190px; object-fit: cover; }
+.t-first div, .t-rows a { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; }
+.t-first b { font-size: 19px; line-height: 1.25; }
+.t-first span, .t-rows span { font-size: 13px; color: var(--muted); }
+.t-first code, .t-rows code { font: 11.5px var(--mono); color: var(--water); }
+.t-rows { display: flex; flex-direction: column; }
+.t-rows a { flex: 1; justify-content: center; border-top: 1px solid var(--line); transition: background .15s; }
+.t-rows a:first-child { border-top: 0; }
+.t-rows a:hover, .t-first:hover { background: var(--soft); }
+.t-map { position: relative; min-height: 320px; }
+.t-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-map .btn { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 8px 24px #0004; }
+
+.t-numbers { margin-top: 30px; padding: 6px 0; border-block: 1px solid var(--line); }
+.t-numbers h2 { display: none; }
+.t-numbers .stats { grid-template-columns: repeat(6, 1fr); gap: 0; }
+.t-numbers .stats > * { border: 0; background: none; }
+.t-numbers .stats b { font-size: 26px; font-weight: 800; }
+
+.wrap > .t-two { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 26px; align-items: start; margin-top: 30px; }
+.t-two > div > :first-child > h2:first-child, .t-two .carousel { margin-top: 0; }
+.wrap > .t-numbers { margin-top: 30px; }
+
+@media (max-width: 1180px) { .t-newgrid { grid-template-columns: 1fr 1fr; } .t-map { grid-column: 1 / -1; } .t-numbers .stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 860px) {
+  .t-hero { min-height: 420px; }
+  .t-hero > div { padding: 70px 18px 20px; }
+  .t-newgrid, .wrap > .t-two { grid-template-columns: minmax(0, 1fr); }
+  .t-map { min-height: 260px; }
+}
+.t-coords { grid-template-columns: 1fr 1fr; } .t-coords label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; } .t-coords .btn { grid-column: 1 / -1; }

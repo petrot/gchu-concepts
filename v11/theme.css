@@ -1,0 +1,16 @@
+/* V11 „Csendes magazin”: a Magazin fejléce és betűi az alap színeivel, alacsony fotósáv, alatta az alap */
+@import url("../v3/theme.css");
+:root { --bg: #f7f6f2; --brand: #213a2e; --accent: #96673f; --hover: #2e5040; --soft: #ecebe3; --line: #e6e5de; --field-line: #dcddd5; --r: 10px; }
+.hero img { height: 230px; }
+.hero > div { padding: 60px 26px 18px; background: linear-gradient(to top, #101c16e6, #101c1600); }
+.hero h1 { font-size: 28px; max-width: 34ch; }
+.intro { margin: 14px 0 26px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.intro .path li::before { font-size: 20px; }
+.intro .row-btns { margin-top: 8px; }
+@media (max-width: 860px) { .hero img { height: 220px; } .hero h1 { font-size: 21px; } }
+/* A Magazin rácsai a teljes szélességre készültek; a három hasábban az alap elrendezése kell. */
+.home .b-newest .newest, .home .b-news .news { grid-template-columns: minmax(0, 1fr); }
+.home .b-news .news a { grid-template-columns: 128px minmax(0, 1fr); align-content: center; align-items: center; gap: 14px; }
+.home .b-news .news img { width: 128px; height: 58px; }
+.home .slides a { aspect-ratio: 3.4; }
+@media (max-width: 860px) { .home .slides a { aspect-ratio: 2.2; } .home .b-news .news a { grid-template-columns: 96px minmax(0, 1fr); } .home .b-news .news img { width: 96px; } }
