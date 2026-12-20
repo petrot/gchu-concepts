@@ -1,0 +1,121 @@
+/* „Pongi”: az Éjtúra világosban. Sötét betű világos alapon, zöld menüsáv fehér betűkkel (Ösvény), sok szín. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap");
+@import url("../fiatal.css");
+:root { --bg: #fdf9ee; --surface: #fff; --text: #17211c; --muted: #525d55; --line: #ede4cd; --soft: #f5eedb; --brand: #0b7a5b; --accent: #c2490a; --on-brand: #fff; --hover: #096248; --field-line: #e2d8bd; --prose: #313c35;
+  --ok-bg: #dcf3b8; --ok-fg: #2b4d0c; --warn-bg: #ffe0c2; --warn-fg: #8a3b05; --r: 18px; --font: Barlow, -apple-system, "Segoe UI", sans-serif; --head: "Barlow Condensed", "Avenir Next Condensed", sans-serif;
+  /* a paletta: erős szín csíknak és jelzésnek, világos párja háttérnek (rajta sötét betű) */
+  --green: #0b7a5b; --orange: #f26a1b; --sky: #1c86d1; --berry: #d6336c; --sun: #f5b700; --violet: #7048c8;
+  --green-l: #dcf3b8; --orange-l: #ffdcc2; --sky-l: #cdeaff; --berry-l: #ffd6e4; --sun-l: #ffe999; --violet-l: #e6dcff;
+  --grad: linear-gradient(90deg, var(--green), #8cc63f, var(--sun), var(--orange), var(--berry)); }
+h1, h2, .y-head h2 { text-transform: uppercase; letter-spacing: .01em; }
+h2 { font-size: 27px; }
+h2::after { content: ""; display: block; width: 46px; height: 6px; margin-top: 5px; border-radius: 99px; background: var(--c, var(--orange)); }
+h1 small, h2 small { margin-left: 6px; text-transform: none; }
+h2 small { display: inline-block; }
+.wrap h1:not(.y-hero h1)::after { content: ""; display: block; width: 90px; height: 7px; margin-top: 8px; border-radius: 99px; background: var(--grad); }
+
+/* menüsáv: színes alap, fehér betű */
+.top { background: var(--brand); color: #fff; box-shadow: 0 6px 18px #0b7a5b30; }
+@media (min-width: 861px) { .top { background: var(--brand); backdrop-filter: none; } }
+.top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 5px; background: var(--grad); pointer-events: none; }
+.top .brand small { color: #e2f3ea; }
+.top .brand img { background: #fff; border-radius: 12px; padding: 3px; }
+.top .search input { background: #fff !important; border-color: #fff; color: var(--text); }
+.top .btn.primary { background: var(--sun); border-color: var(--sun); color: var(--text); }
+.top .user i { background: var(--sun); color: var(--text); }
+.menu { padding-bottom: 6px; }
+.menu > div > a { border-bottom: 0; border-radius: 99px; padding: 8px 12px; font-size: 14.5px; }
+.menu > div:hover > a { color: #fff; background: #ffffff26; }
+.menu > div.on > a { background: #fff; color: var(--brand); }
+.menu > div.edu > a { background: var(--sun); color: var(--text); margin-inline: 4px; }
+.drop { color: var(--text); }
+.top .burger { background: none; border-color: #ffffff70; color: #fff; }
+@media (max-width: 860px) { .menu > div > a { border-radius: 12px; } .menu > div.edu > a { margin-inline: 0; } .menu > div.on > a { background: #fff; } .drop a { color: var(--text); } }
+
+/* nyitókép: nagy fotó, rajta világos lap sötét betűkkel */
+.dawn { position: relative; margin-top: 6px; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; background: var(--orange-l); }
+.dawn > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; filter: saturate(1.2) brightness(1.12); }
+.dawn > div { position: relative; margin: 26px; padding: 30px 34px; max-width: 640px; background: #fffdf6f5; border-radius: 26px; box-shadow: 0 24px 60px #0004; }
+.dawn h1 { font-size: clamp(44px, 6.4vw, 82px); line-height: .94; max-width: none; letter-spacing: 0; }
+.dawn h1 span { display: block; }
+.dawn h1 span:nth-child(1) { color: var(--green); }
+.dawn h1 span:nth-child(2) { color: #d95a0b; }
+.dawn h1 span:nth-child(3) { color: var(--berry); }
+.dawn .y-find { border: 2px solid var(--brand); }
+.dawn .y-find .btn { background: #ff8a3d; border-color: #ff8a3d; color: var(--text); }
+.y-chips a { border: 0; background: var(--green-l); }
+.y-chips a:nth-child(6n+2) { background: var(--sun-l); }
+.y-chips a:nth-child(6n+3) { background: var(--sky-l); }
+.y-chips a:nth-child(6n+4) { background: var(--violet-l); }
+.y-chips a:nth-child(6n+5) { background: var(--berry-l); }
+.y-chips a:nth-child(6n) { background: var(--orange-l); }
+
+/* öt lépés, öt szín */
+.checklist li { border: 0; border-top: 8px solid var(--c); background: var(--cl); }
+.checklist li::before { color: var(--text); }
+.checklist li:hover { border-color: var(--c); }
+.checklist li:has(input:checked) { background: var(--cl); box-shadow: inset 0 0 0 3px var(--c); }
+.checklist li:nth-child(1), .steps li:nth-child(6n+1), .facts > div:nth-child(6n+1) { --c: var(--green); --cl: var(--green-l); }
+.checklist li:nth-child(2), .steps li:nth-child(6n+2), .facts > div:nth-child(6n+2) { --c: var(--sky); --cl: var(--sky-l); }
+.checklist li:nth-child(3), .steps li:nth-child(6n+3), .facts > div:nth-child(6n+3) { --c: var(--sun); --cl: var(--sun-l); }
+.checklist li:nth-child(4), .steps li:nth-child(6n+4), .facts > div:nth-child(6n+4) { --c: var(--orange); --cl: var(--orange-l); }
+.checklist li:nth-child(5), .steps li:nth-child(6n+5), .facts > div:nth-child(6n+5) { --c: var(--berry); --cl: var(--berry-l); }
+.steps li:nth-child(6n), .facts > div:nth-child(6n) { --c: var(--violet); --cl: var(--violet-l); }
+.checklist small, .steps li p, .facts span { color: var(--prose); }
+
+/* számcsempék */
+.y-stats .stats > :nth-child(n) b { color: var(--text); }
+.y-stats .stats > :nth-child(n) span { color: var(--text); font-weight: 600; }
+.y-stats .stats > :nth-child(1) { background: var(--sun-l); }
+.y-stats .stats > :nth-child(2) { background: var(--green-l); }
+.y-stats .stats > :nth-child(3) { background: var(--sky-l); }
+.y-stats .stats > :nth-child(4) { background: var(--violet-l); }
+.y-stats .stats > :nth-child(5) { background: var(--berry-l); }
+.y-stats .stats > :nth-child(6) { background: var(--orange-l); }
+
+/* szakaszonként saját szín */
+.b-news, .b-partners { --c: var(--berry); }
+.b-events, .y-new { --c: var(--sun); }
+.b-minimap, .b-coords { --c: var(--sky); }
+.b-logpic, .y-trail { --c: var(--green); }
+.b-photos, .b-whatis { --c: var(--violet); }
+.y-trail { padding: 22px; background: var(--surface); border: 2px solid var(--line); border-radius: 28px; }
+.b-coords .box { background: var(--sky-l); border-color: transparent; }
+.b-whatis .box { background: var(--violet-l); border-color: transparent; }
+.y-card em, .y-card:nth-child(6n+1) em { background: var(--green-l); }
+.y-card:nth-child(6n+2) em { background: var(--sun-l); }
+.y-card:nth-child(6n+3) em { background: var(--sky-l); }
+.y-card:nth-child(6n+4) em { background: var(--orange-l); }
+.y-card:nth-child(6n+5) em { background: var(--berry-l); }
+.y-card:nth-child(6n) em { background: var(--violet-l); }
+.y-card { border-bottom: 6px solid var(--green); }
+.y-card:nth-child(6n+2) { border-bottom-color: var(--sun); }
+.y-card:nth-child(6n+3) { border-bottom-color: var(--sky); }
+.y-card:nth-child(6n+4) { border-bottom-color: var(--orange); }
+.y-card:nth-child(6n+5) { border-bottom-color: var(--berry); }
+.y-card:nth-child(6n) { border-bottom-color: var(--violet); }
+.news a, .partner, .topic, .row, .qa details { border-left: 6px solid var(--c2, var(--green)); }
+:is(.news a, .partner, .topic, .row, .qa details):nth-child(5n+2) { --c2: var(--sky); }
+:is(.news a, .partner, .topic, .row, .qa details):nth-child(5n+3) { --c2: var(--sun); }
+:is(.news a, .partner, .topic, .row, .qa details):nth-child(5n+4) { --c2: var(--orange); }
+:is(.news a, .partner, .topic, .row, .qa details):nth-child(5n) { --c2: var(--berry); }
+.topic.on { background: var(--green-l); box-shadow: none; }
+
+/* aloldalak */
+.hello { background: linear-gradient(115deg, var(--sun-l), var(--orange-l) 55%, var(--berry-l)); }
+.facts > div { background: var(--cl); }
+.steps li { border: 0; border-top: 8px solid var(--c); }
+.steps li span { background: var(--cl); color: var(--text); }
+.row code { background: var(--sky-l); }
+.types i { background: var(--sun-l); color: var(--text); }
+.types .box:nth-child(3n+2) i { background: var(--sky-l); }
+.types .box:nth-child(3n) i { background: var(--berry-l); }
+.maps3 a { background: var(--green-l); color: var(--text); }
+.stats b { color: var(--green); }
+th { background: var(--green-l); color: var(--text); }
+.tip, .hint { background: var(--sun-l); border-left-color: var(--orange); }
+.hint { color: var(--prose); }
+.post:nth-of-type(3n+2) > i, .log:nth-of-type(3n+2) > i { background: var(--violet); }
+.post:nth-of-type(3n) > i, .log:nth-of-type(3n) > i { background: #c2490a; }
+
+.foot { border-top: 6px solid var(--sun); background: var(--green-l); }

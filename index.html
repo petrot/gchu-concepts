@@ -58,6 +58,7 @@
       <button data-v="v15">15 · Naplemente</button>
       <button data-v="v16">16 · Éjtúra</button>
       <button data-v="v17">17 · Friss, természetes</button>
+      <button data-v="pongi">Pongi</button>
     </div>
     <div class="desc" id="desc"></div>
     <div class="tabs">
@@ -81,7 +82,7 @@
       <li>Betekintést a kódba és egy (akár anonimizált) adatbázis-másolatot.</li>
       <li>Egy kapcsolattartót, akivel a kérdéseket gyorsan tisztázhatom.</li>
       <li>Később egy aldomaint a próbaoldalnak.</li>
-      <li>Véleményt arról, hogy a tizenegy változat közül melyik áll hozzátok legközelebb. Keverni is lehet.</li>
+      <li>Véleményt arról, hogy a tizenkét változat közül melyik áll hozzátok legközelebb. Keverni is lehet.</li>
     </ul>
     <p class="end">Az első lépés semmit nem változtat a mostani oldalon, és bármelyik lépés után megállhatunk. Elindulhatok vele?</p>
   </div>
@@ -101,7 +102,8 @@
     v14: ['Fiatalos, világos: élénk zöld és narancs, nagy szlogen kereső mellett, fotós ládakártyák, színes számcsempék.', 'Fiatalabb és új játékosoknak; családoknak is barátságos.', 'A régi játékosnak szokatlan, több a görgetés és kevesebb az egy képernyőn látható hír.'],
     v15: ['Lila–korall átmenet, középre zárt nyitó. Bejelentkezve (jobb alul váltható) saját köszöntés és gyors gombok.', 'Ha legyen feltűnően más, mint a mai oldal.', 'A legharsányabb; egyesületi arculatnak merész.'],
     v16: ['Sötét „outdoor” hangulat: neon lime, keskeny nagybetűs címek, teljes szélességű fotó.', 'Túrázóknak, telefonról, sportappokhoz szokottaknak.', 'A sötét háttér ízlés dolga; élesben világos mód is kell mellé.'],
-    v17: ['A Friss irány visszafogottabban: levélzöld, vízkék és homok, egy nagy természetfotó, térképvázlat, fotó csak ott, ahol a ládához tartozik.', 'Fiatalos, de nem harsány; a természetjárás hangulata.', 'Kevesebb a látványos elem, mint a 14-esben.']
+    v17: ['A Friss irány visszafogottabban: levélzöld, vízkék és homok, egy nagy természetfotó, térképvázlat, fotó csak ott, ahol a ládához tartozik.', 'Fiatalos, de nem harsány; a természetjárás hangulata.', 'Kevesebb a látványos elem, mint a 14-esben.'],
+    pongi: ['Az Éjtúra világosban: sötét betűk világos alapon, zöld menüsáv fehér betűkkel (mint az Ösvénynél), és több szín: színes lépések, számcsempék, címsorjelek.', 'Akinek a letisztult változatok túl sterilek.', 'Sok szín egyszerre; élesben fegyelmezni kell, mi milyen színt kap.']
   };
   const PAGES = [['fooldal', 'Főoldal'], ['kezdoknek', 'Kezdőknek'], ['ladak', 'Geoládák'], ['lada', 'Láda adatlap'], ['megtalalasok', 'Megtalálások'], ['profil', 'Játékos profil'], ['forum', 'Fórum']];
   const state = { dirs: 'terv', pages: 'fooldal', devs: 'desktop' };
@@ -135,7 +137,7 @@
   // A tervek belső linkjeire kattintva a fülek is kövessék az oldalt.
   frame.addEventListener('load', () => {
     try {
-      const m = frame.contentWindow.location.pathname.match(/\/(terv|elo|v\d+)\/([\w-]+)\.html$/);
+      const m = frame.contentWindow.location.pathname.match(/\/(terv|elo|pongi|v\d+)\/([\w-]+)\.html$/);
       if (m && (m[1] !== state.dirs || m[2] !== state.pages)) { state.dirs = m[1]; state.pages = m[2]; }
     } catch (e) { /* file:// alatt nem mindig olvasható */ }
   });
