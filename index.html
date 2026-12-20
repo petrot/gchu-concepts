@@ -47,18 +47,19 @@
 <section id="iranyok">
   <div class="viewer">
     <div class="tabs" id="dirs">
-      <button data-v="terv" class="on">0 · Alap</button>
-      <button data-v="v1">1 · Ösvény</button>
-      <button data-v="v3">3 · Magazin</button>
-      <button data-v="v10">10 · Kapus ösvény</button>
-      <button data-v="v11">11 · Csendes magazin</button>
-      <button data-v="v12">12 · Két arc</button>
-      <button data-v="v13">13 · Ösvénycsík</button>
-      <button data-v="v14">14 · Friss</button>
-      <button data-v="v15">15 · Naplemente</button>
-      <button data-v="v16">16 · Éjtúra</button>
-      <button data-v="v17">17 · Friss, természetes</button>
+      <button data-v="terv" class="on">Alap</button>
+      <button data-v="v1">Ösvény</button>
+      <button data-v="v3">Magazin</button>
+      <button data-v="v10">Kapus ösvény</button>
+      <button data-v="v11">Csendes magazin</button>
+      <button data-v="v12">Két arc</button>
+      <button data-v="v13">Ösvénycsík</button>
+      <button data-v="v14">Friss</button>
+      <button data-v="v15">Naplemente</button>
+      <button data-v="v16">Éjtúra</button>
+      <button data-v="v17">Friss, természetes</button>
       <button data-v="pongi">Pongi</button>
+      <button data-v="komoly">Komoly</button>
     </div>
     <div class="desc" id="desc"></div>
     <div class="tabs">
@@ -82,7 +83,7 @@
       <li>Betekintést a kódba és egy (akár anonimizált) adatbázis-másolatot.</li>
       <li>Egy kapcsolattartót, akivel a kérdéseket gyorsan tisztázhatom.</li>
       <li>Később egy aldomaint a próbaoldalnak.</li>
-      <li>Véleményt arról, hogy a tizenkét változat közül melyik áll hozzátok legközelebb. Keverni is lehet.</li>
+      <li>Véleményt arról, hogy a tizenhárom változat közül melyik áll hozzátok legközelebb. Keverni is lehet.</li>
     </ul>
     <p class="end">Az első lépés semmit nem változtat a mostani oldalon, és bármelyik lépés után megállhatunk. Elindulhatok vele?</p>
   </div>
@@ -102,8 +103,9 @@
     v14: ['Fiatalos, világos: élénk zöld és narancs, nagy szlogen kereső mellett, fotós ládakártyák, színes számcsempék.', 'Fiatalabb és új játékosoknak; családoknak is barátságos.', 'A régi játékosnak szokatlan, több a görgetés és kevesebb az egy képernyőn látható hír.'],
     v15: ['Lila–korall átmenet, középre zárt nyitó. Bejelentkezve (jobb alul váltható) saját köszöntés és gyors gombok.', 'Ha legyen feltűnően más, mint a mai oldal.', 'A legharsányabb; egyesületi arculatnak merész.'],
     v16: ['Sötét „outdoor” hangulat: neon lime, keskeny nagybetűs címek, teljes szélességű fotó.', 'Túrázóknak, telefonról, sportappokhoz szokottaknak.', 'A sötét háttér ízlés dolga; élesben világos mód is kell mellé.'],
-    v17: ['A Friss irány visszafogottabban: levélzöld, vízkék és homok, egy nagy természetfotó, térképvázlat, fotó csak ott, ahol a ládához tartozik.', 'Fiatalos, de nem harsány; a természetjárás hangulata.', 'Kevesebb a látványos elem, mint a 14-esben.'],
-    pongi: ['Az Éjtúra világosban: sötét betűk világos alapon, zöld menüsáv fehér betűkkel (mint az Ösvénynél), és visszafogottan több szín: zöld mellé narancs jelzés, halvány zöld és homok csempék.', 'Akinek a letisztult változatok túl sterilek, de a tarkát sem szeretné.', 'Sötét mód nincs; kereső csak a menüsávban van, a nyitósáv visszafogott.']
+    v17: ['A Friss irány visszafogottabban: levélzöld, vízkék és homok, egy nagy természetfotó, térképvázlat, fotó csak ott, ahol a ládához tartozik.', 'Fiatalos, de nem harsány; a természetjárás hangulata.', 'Kevesebb a látványos elem, mint a Friss változatban.'],
+    pongi: ['Az Éjtúra világosban: sötét betűk világos alapon, zöld menüsáv fehér betűkkel (mint az Ösvénynél), és a GC logó négy színe: zöld sáv, fehér kártyák narancs, kék, sárga és zöld csíkokkal.', 'Akinek a letisztult változatok túl sterilek, de a tarkát sem szeretné.', 'Sötét mód nincs; kereső csak a menüsávban van, a nyitósáv visszafogott.'],
+    komoly: ['Visszafogott, hivatalos hangvétel: antracit menüsáv fehér betűkkel, egy szürkészöld jelzőszín, szűk sarkok, vékony vonalak, sűrű háromhasábos tartalom, nagy nyitókép nélkül.', 'Egyesületnek, amelyik megbízható, hivatalos oldalt akar; rutinos játékosnak.', 'Kevésbé hívogató a fiataloknak és az első látogatónak.']
   };
   const PAGES = [['fooldal', 'Főoldal'], ['kezdoknek', 'Kezdőknek'], ['ladak', 'Geoládák'], ['lada', 'Láda adatlap'], ['megtalalasok', 'Megtalálások'], ['profil', 'Játékos profil'], ['forum', 'Fórum']];
   const state = { dirs: 'terv', pages: 'fooldal', devs: 'desktop' };
@@ -137,7 +139,7 @@
   // A tervek belső linkjeire kattintva a fülek is kövessék az oldalt.
   frame.addEventListener('load', () => {
     try {
-      const m = frame.contentWindow.location.pathname.match(/\/(terv|elo|pongi|v\d+)\/([\w-]+)\.html$/);
+      const m = frame.contentWindow.location.pathname.match(/\/(terv|elo|pongi|komoly|v\d+)\/([\w-]+)\.html$/);
       if (m && (m[1] !== state.dirs || m[2] !== state.pages)) { state.dirs = m[1]; state.pages = m[2]; }
     } catch (e) { /* file:// alatt nem mindig olvasható */ }
   });

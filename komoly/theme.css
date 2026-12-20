@@ -1,0 +1,49 @@
+/* „Komoly”: hivatalos hangvétel. Antracit menüsáv fehér betűkkel, egy szürkészöld jelzőszín, szűk sarkok, vékony vonalak, nincs dísz. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap");
+:root { --bg: #f4f5f5; --surface: #fff; --text: #1a2024; --muted: #55616d; --line: #dce0e1; --soft: #eaedee; --brand: #28323a; --accent: #3d6662; --on-brand: #fff; --hover: #3b4852; --field-line: #ccd2d4; --prose: #333d48;
+  --ok-bg: #e4ede6; --ok-fg: #27492f; --warn-bg: #f4e3e0; --warn-fg: #7d2f25; --r: 6px; --mark: #7fb0a9; --font: "Source Sans 3", -apple-system, "Segoe UI", sans-serif; }
+body { font-size: 15.5px; }
+h1 { font-size: 27px; font-weight: 700; }
+h2 { font-size: 17px; font-weight: 700; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h2 small { margin-left: 6px; }
+.btn, input:not([type=checkbox]):not([type=radio]), select, textarea, .search input, .pager a, .kind, .maps3 a { border-radius: 4px !important; }
+.pill, .chips > *, .jump a { border-radius: 4px; }
+
+.top { background: var(--brand); border-bottom: 3px solid var(--mark); color: #fff; }
+.top .brand small { color: #c5ced4; }
+.top .brand img { background: #fff; border-radius: 4px; padding: 3px; }
+.top .search input { background: #fff !important; border-color: #fff; color: var(--text); }
+.top .btn.primary { background: transparent; border-color: #ffffff80; color: #fff; }
+.top .btn.primary:hover { background: #ffffff1a; }
+.top .user i { background: var(--mark); color: var(--text); }
+.menu > div:hover > a, .menu > div.edu > a { color: #a9d3cc; }
+.menu > div.on > a { border-bottom-color: var(--mark); }
+.drop { color: var(--text); }
+.top .burger { background: none; border-color: #ffffff60; color: #fff; }
+@media (max-width: 860px) { .drop a { color: var(--text); } .menu > div.on > a { background: #ffffff1f; } }
+
+.k-head { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--r); }
+.k-head h1 { margin-bottom: 4px; font-size: 24px; }
+.k-head p { color: var(--muted); }
+.k-head p a { text-decoration: underline; }
+.k-head .row-btns { margin-top: 0; }
+.k-guide { margin: 16px 0 26px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.guide-h { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+.guide-h h2 { margin: 0; border: 0; padding: 0; }
+.progress { font-size: 13px; color: var(--muted); min-width: 220px; }
+.progress u { display: block; height: 4px; margin-top: 5px; background: var(--soft); text-decoration: none; }
+.progress i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .25s; }
+.checklist { list-style: none; padding: 0; margin-top: 14px; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); counter-reset: q; }
+.checklist li { counter-increment: q; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px 14px 0; border-left: 1px solid var(--line); }
+.checklist li:first-child { border-left: 0; padding-left: 0; }
+.checklist li::before { content: counter(q) ". lépés"; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.checklist label { display: flex; gap: 9px; align-items: flex-start; margin-bottom: auto; cursor: pointer; }
+.checklist input { width: 17px; height: 17px; flex: none; margin-top: 2px; }
+.checklist b { display: block; line-height: 1.3; }
+.checklist small { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.checklist li:has(input:checked) b { color: var(--ok-fg); text-decoration: line-through; }
+.checklist .link { font-size: 14px; }
+.foot { border-top: 3px solid var(--brand); }
+.link { color: var(--accent); }
+@media (max-width: 1080px) { .checklist { grid-template-columns: repeat(2, 1fr); } .checklist li, .checklist li:first-child { border-left: 0; padding: 14px 14px 0 0; } }
+@media (max-width: 860px) { .checklist { grid-template-columns: minmax(0, 1fr); } .k-head, .k-guide { padding: 16px; } }

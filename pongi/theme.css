@@ -1,24 +1,25 @@
 /* „Pongi”: az Éjtúra világosban. Sötét betű világos alapon, zöld menüsáv fehér betűkkel (Ösvény).
-   Két szín (zöld, narancs), a többi semleges: „kicsit színesebb”, nem tarka. */
+   A GC logó négy színe: zöld sáv, a kártyák fehérek, a csíkok a logó színei. „Kicsit színesebb”, nem tarka. */
 @import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap");
 @import url("../fiatal.css");
-:root { --bg: #f7f5ec; --surface: #fff; --text: #1c231e; --muted: #5c645c; --line: #e4e2d4; --soft: #ebeade; --brand: #24593e; --accent: #b8641a; --on-brand: #fff; --hover: #2f6e4e; --field-line: #d9d8c8; --prose: #39423a;
+:root { --bg: #f7f5ec; --surface: #fff; --text: #1c231e; --muted: #5c645c; --line: #e4e2d4; --soft: #ebeade; --brand: #0d6b31; --accent: #ab4300; --on-brand: #fff; --hover: #0a5627; --field-line: #d9d8c8; --prose: #39423a;
   --ok-bg: #e0ebd6; --ok-fg: #2b4a2f; --warn-bg: #f6e6d3; --warn-fg: #7c4a1c; --r: 18px; --font: Barlow, -apple-system, "Segoe UI", sans-serif; --head: "Barlow Condensed", "Avenir Next Condensed", sans-serif;
-  --orange: #e8832f; --tint1: #e4eddc; --tint2: #f6ead8; --tint3: #e4eddc; }
+  --gc-orange: #d85a08; --gc-blue: #0b6fa6; --gc-yellow: #f2c500; --gc-green: #0d6b31; --gc-cream: #e8e8c8; }
 h1, h2, .y-head h2 { text-transform: uppercase; letter-spacing: .01em; }
 h2 { font-size: 26px; }
 h1 small, h2 small { margin-left: 6px; text-transform: none; }
 
 /* menüsáv: színes alap, fehér betű */
-.top { background: var(--brand); border-bottom: 4px solid var(--orange); color: #fff; }
+.top { background: var(--brand); color: #fff; }
+.top::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 5px; border-top: 2px solid var(--gc-cream); box-sizing: content-box; background: linear-gradient(90deg, var(--gc-orange) 25%, var(--gc-blue) 0 50%, var(--gc-yellow) 0 75%, var(--gc-green) 0); }
 @media (min-width: 861px) { .top { background: var(--brand); backdrop-filter: none; } }
-.top .brand small { color: #cfded3; }
+.top .brand small { color: #d5e8da; }
 .top .brand img { background: #fff; border-radius: 12px; padding: 3px; }
 .top .search input { background: #fff !important; border-color: #fff; color: var(--text); }
-.top .btn.primary { background: var(--orange); border-color: var(--orange); color: var(--text); }
-.top .user i { background: var(--orange); color: var(--text); }
-.menu > div:hover > a, .menu > div.edu > a { color: #ffd2a6; }
-.menu > div.on > a { border-bottom-color: #ffd2a6; }
+.top .btn.primary { background: var(--gc-yellow); border-color: var(--gc-yellow); color: var(--text); }
+.top .user i { background: var(--gc-yellow); color: var(--text); }
+.menu > div:hover > a, .menu > div.edu > a { color: #ffe36b; }
+.menu > div.on > a { border-bottom-color: #ffe36b; }
 .drop { color: var(--text); }
 .top .burger { background: none; border-color: #ffffff60; color: #fff; }
 @media (max-width: 860px) { .drop a { color: var(--text); } .menu > div.on > a { background: #ffffff1f; } }
@@ -31,7 +32,15 @@ h1 small, h2 small { margin-left: 6px; text-transform: none; }
 .dawn p { font-size: 15px; }
 @media (max-width: 860px) { .dawn { min-height: 250px; } .dawn > div { margin: 10px; padding: 12px 14px; } }
 
-.checklist li { background: var(--tint1); border-color: transparent; }
+.checklist li { border-color: transparent; border-top: 6px solid var(--c); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.checklist li:nth-child(4n+1), .y-stats .stats > :nth-child(4n+1) { --c: var(--gc-orange); }
+.checklist li:nth-child(4n+2), .y-stats .stats > :nth-child(4n+2) { --c: var(--gc-blue); }
+.checklist li:nth-child(4n+3), .y-stats .stats > :nth-child(4n+3) { --c: var(--gc-yellow); }
+.checklist li:nth-child(4n), .y-stats .stats > :nth-child(4n) { --c: var(--gc-green); }
+.checklist li:hover { border-color: transparent; border-top-color: var(--c); }
+.y-stats .stats > :nth-child(n) { background: var(--surface); border-top: 6px solid var(--c); box-shadow: 0 0 0 1px var(--line); }
+.y-stats .stats b { color: var(--text); }
 .y-card em { background: var(--brand); color: var(--on-brand); }
-.hello { background: var(--tint1); }
+.checklist li::before { color: var(--text); }
+.hello { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--gc-green); }
 .foot { border-top: 4px solid var(--brand); }
